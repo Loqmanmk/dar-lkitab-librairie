@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Librairie en ligne en TypeScript : catalogue, fiche livre et panier." />
+    <meta name="theme-color" content="#14322b" />
+    <title>Dar Lkitab — Librairie</title>
+  </head>
+  <body>
+    <a class="skip" href="#livres">Aller aux livres</a>
+
+    <header class="topbar">
+      <div class="container topbar-row">
+        <a class="logo" href="#livres" aria-label="Dar Lkitab, retour aux livres">
+          <span class="logo-icon" aria-hidden="true">📚</span>
+          <span>Dar <em>Lkitab</em></span>
+        </a>
+
+        <nav class="menu" aria-label="Navigation principale">
+          <a href="#livres">Livres</a>
+          <a href="#fiche">Fiche livre</a>
+        </nav>
+
+        <button id="open-basket" class="basket-btn" type="button" aria-expanded="false" aria-controls="basket">
+          <span>Panier</span>
+          <span id="basket-qty" class="badge">0</span>
+        </button>
+      </div>
+    </header>
+
+    <div id="overlay" class="overlay" hidden></div>
+
+    <aside id="basket" class="drawer" role="dialog" aria-labelledby="basket-title" hidden>
+      <div class="drawer-head">
+        <h2 id="basket-title">Mon panier</h2>
+        <button id="close-basket" class="close" type="button" aria-label="Fermer le panier">✕</button>
+      </div>
+
+      <div class="shipping">
+        <p id="shipping-text">Livraison offerte dès 300,00 MAD.</p>
+        <div class="bar" aria-hidden="true"><span id="shipping-bar"></span></div>
+      </div>
+
+      <ul id="basket-list" class="basket-list"></ul>
+      <p id="basket-empty" class="basket-empty">Aucun livre pour l'instant.</p>
+
+      <dl class="totals">
+        <div><dt>Sous-total</dt><dd id="sum-subtotal">0,00 MAD</dd></div>
+        <div><dt>Livraison</dt><dd id="sum-shipping">0,00 MAD</dd></div>
+        <div class="grand"><dt>Total</dt><dd id="sum-total">0,00 MAD</dd></div>
+      </dl>
+
+      <div class="drawer-actions">
+        <button id="clear-basket" class="btn btn-ghost" type="button">Vider</button>
+        <button id="order" class="btn btn-main" type="button" disabled>Commander (simulation)</button>
+      </div>
+    </aside>
+
+    <main class="container page">
+      <!-- Colonne de gauche volontairement vide : section réservée de la mise en page. -->
+      <aside class="side" aria-hidden="true"></aside>
+
+      <div class="main-col">
+        <section id="livres" class="block" aria-labelledby="livres-title">
+          <p class="kicker">Librairie en ligne</p>
+          <h1 id="livres-title">Des livres pour chaque curiosité</h1>
+          <p class="intro">Cherchez un titre, filtrez par genre, ouvrez la fiche d'un livre et remplissez votre panier.</p>
+
+          <div class="toolbar">
+            <label class="search">
+              <span class="sr-only">Rechercher un livre ou un auteur</span>
+              <input id="search" type="search" placeholder="Rechercher un titre ou un auteur…" autocomplete="off" />
+            </label>
+            <label class="sort">
+              <span>Trier</span>
+              <select id="sort">
+                <option value="default">Par défaut</option>
+                <option value="price-asc">Prix croissant</option>
+                <option value="price-desc">Prix décroissant</option>
+                <option value="title">Titre (A→Z)</option>
+              </select>
+            </label>
+          </div>
+
+          <div id="genres" class="genres" role="group" aria-label="Filtrer par genre"></div>
+          <p id="result-count" class="result-count"></p>
+          <div id="shelf" class="shelf"></div>
+          <p id="no-result" class="no-result" hidden>Aucun livre ne correspond à votre recherche.</p>
+        </section>
+
+        <section id="fiche" class="block" aria-labelledby="fiche-title">
+          <h2 id="fiche-title">Fiche livre</h2>
+          <article id="book-detail" class="detail"></article>
+        </section>
+      </div>
+    </main>
+
+    <footer class="footer">
+      <div class="container footer-row">
+        <strong>Dar Lkitab</strong>
+        <p>Projet TypeScript — catalogue et panier simulés, aucune commande n'est envoyée.</p>
+        <a href="#livres">Haut de page ↑</a>
+      </div>
+    </footer>
+
+    <div id="notice" class="notice" role="status" hidden></div>
+    <div id="live" class="sr-only" aria-live="polite"></div>
+
+    <script type="module" src="/src/app.ts"></script>
+  </body>
+</html>
